@@ -555,7 +555,7 @@
         <div class="form-grid">
           <div class="form-field full"><label for="entityTags">Etiquetas</label><input id="entityTags" placeholder="estafa, víctima 03, WhatsApp"><span class="form-help">Separadas por comas.</span><div class="tag-list" id="tagSuggestions"></div></div>
           <div class="form-field"><label for="entityDate">Fecha asociada</label><input id="entityDate" type="date"></div>
-          <div class="form-field"><label for="entitySource">Fuente / referencia</label><input id="entitySource" placeholder="Atestado, diligencia, folio…"></div>
+          <div class="form-field"><label for="entitySource">Fuente / referencia</label><input id="entitySource" placeholder="Informe, documento, folio…"></div>
           <div class="form-field full"><label for="entityNotes">Notas</label><textarea id="entityNotes" rows="4" placeholder="Contexto, observaciones o hipótesis…"></textarea></div>
           <div class="form-field full"><label for="entityImage">Imagen</label>
             <div class="img-line"><img class="img-thumb hidden" id="entityThumb" alt=""><div style="display:grid;gap:5px;flex:1"><input id="entityImage" type="file" accept="image/*"><span class="form-help">Se reduce automáticamente y queda guardada dentro del caso.</span><label class="form-help hidden" id="removeImageWrap" style="color:var(--text)"><input id="removeImage" type="checkbox"> Eliminar imagen actual</label></div></div>
@@ -585,7 +585,7 @@
           <div class="form-field"><label for="edgeWeight">Grosor</label><select id="edgeWeight"><option value="1.5">Normal</option><option value="2.6">Relevante</option><option value="4">Principal</option></select></div>
           <div class="form-field"><label for="edgeColor">Color</label><input id="edgeColor" type="color" value="#607285" style="width:100%;height:39px;padding:2px;border:1px solid var(--line);border-radius:7px"></div>
           <div class="form-field"><label for="edgeDate">Fecha</label><input id="edgeDate" type="date"></div>
-          <div class="form-field full"><label for="edgeSourceRef">Fuente / referencia</label><input id="edgeSourceRef" placeholder="Diligencia, informe, folio…"></div>
+          <div class="form-field full"><label for="edgeSourceRef">Fuente / referencia</label><input id="edgeSourceRef" placeholder="Documento, informe, folio…"></div>
           <div class="form-field full"><label for="edgeNotes">Detalle</label><textarea id="edgeNotes" placeholder="Importe, frecuencia, contexto u observaciones…"></textarea></div>
         </div>
       </div>
@@ -617,7 +617,7 @@
         <div class="case-warning" id="caseDialogNote">Los datos se autoguardan en este navegador. Usa <b>Guardar</b> para tener además una copia en archivo.</div>
         <div class="form-grid">
           <div class="form-field full"><label for="caseName">Nombre del caso <span class="req">*</span></label><input id="caseName" placeholder="Ej.: Estafas por anuncios de alquiler"></div>
-          <div class="form-field"><label for="caseRef">Referencia</label><input id="caseRef" placeholder="N.º de atestado o diligencias"></div>
+          <div class="form-field"><label for="caseRef">Referencia</label><input id="caseRef" placeholder="Referencia del caso"></div>
           <div class="form-field"><label for="caseOwner">Investigador / unidad</label><input id="caseOwner"></div>
           <div class="form-field full"><label for="caseDescription">Descripción</label><textarea id="caseDescription" rows="4"></textarea></div>
         </div>
@@ -1007,7 +1007,7 @@ const demo = () => ({
   version: APP_VERSION,
   meta: { id: 'demo', name: 'Caso de demostración', reference: 'RASTRO-LINK-DEMO', owner: 'Unidad de investigación', description: 'Ejemplo de análisis de telefonía, identidad e infraestructura.', created: nowIso(), updated: nowIso() },
   nodes: [
-    { id: 'TEL-001', type: 'phone', value: '+34 611 482 7••', alias: 'Teléfono del anuncio', status: 'Confirmado', relevance: 'Alta', tags: ['WhatsApp', 'anuncio falso'], source: 'Atestado 2026/184 · folio 37', notes: 'Número utilizado para contactar con varias víctimas.', date: '2026-08-14', x: 150, y: 170 },
+    { id: 'TEL-001', type: 'phone', value: '+34 611 482 7••', alias: 'Teléfono del anuncio', status: 'Confirmado', relevance: 'Alta', tags: ['WhatsApp', 'anuncio falso'], source: 'Informe 2026/184 · folio 37', notes: 'Número utilizado para contactar con varias víctimas.', date: '2026-08-14', x: 150, y: 170 },
     { id: 'SIM-001', type: 'sim', value: '8934••••••••018', alias: 'SIM principal', status: 'Confirmado', relevance: 'Alta', tags: ['prepago'], source: 'Informe operadora', date: '2026-08-15', x: 370, y: 260 },
     { id: 'IMEI-001', type: 'imei', value: '354•••••••902', alias: 'Terminal A', status: 'Confirmado', relevance: 'Alta', tags: ['Android'], source: 'Informe operadora', date: '2026-08-15', x: 390, y: 90 },
     { id: 'PER-001', type: 'person', value: 'M. R. G.', alias: 'Titular formal', status: 'Probable', relevance: 'Alta', tags: ['titular SIM'], source: 'Consulta administrativa', notes: 'Pendiente determinar si es usuario efectivo.', date: '2026-08-19', x: 610, y: 260 },
@@ -3016,7 +3016,7 @@ function importCsv(file) {
 }
 function csvTemplate() {
   const rows = [CSV_HEADERS,
-    ['entidad', 'T1', 'Teléfono', '+34 600 000 000', 'Teléfono del anuncio', '', '', '', 'Confirmado', 'Alta', '2026-01-15', 'Atestado 1/2026', '', 'WhatsApp|anuncio', '', '', '', ''],
+    ['entidad', 'T1', 'Teléfono', '+34 600 000 000', 'Teléfono del anuncio', '', '', '', 'Confirmado', 'Alta', '2026-01-15', 'Informe 1/2026', '', 'WhatsApp|anuncio', '', '', '', ''],
     ['entidad', 'B1', 'Cuenta bancaria', 'ES91 2100 0418 4502 0005 1332', 'Cuenta receptora', '', '', '', 'Probable', 'Media', '', 'Justificante víctima 1', '', '', '', '', '', ''],
     ['entidad', 'X1', '', 'usuario@ejemplo.com', '', '', '', '', 'Pendiente', '', '', '', 'Tipo vacío: se detecta automáticamente', '', '', '', '', ''],
     ['vinculo', '', '', '', '', 'T1', 'asociado con', 'B1', 'Probable', '', '2026-01-16', 'Análisis', '', '', '', 'Transferencia de ejemplo', '0', '0']];
