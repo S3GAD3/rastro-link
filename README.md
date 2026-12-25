@@ -37,7 +37,7 @@ Enlace a la herramienta web: https://s3gad3.github.io/rastro-link/
 
 ## 1. Para qué sirve
 
-En una investigación de cibercrimen o de fraude los datos llegan dispersos: informes de operadoras, respuestas de plataformas, justificantes bancarios, denuncias de víctimas, capturas de pantalla… RASTRO-LINK permite:
+En una investigación de fraude o de ciberincidentes los datos llegan dispersos: informes de operadoras, respuestas de plataformas, justificantes bancarios, denuncias, capturas de pantalla… RASTRO-LINK permite:
 
 | Necesidad del investigador | Cómo la resuelve RASTRO-LINK |
 |---|---|
@@ -46,7 +46,7 @@ En una investigación de cibercrimen o de fraude los datos llegan dispersos: inf
 | **Detectar coincidencias** | Avisa cuando un teléfono, cuenta o IMEI ya existe en el caso, aunque esté escrito de otra forma (espacios, prefijo +34…). |
 | **Cruzar investigaciones** | *Fusionar* incorpora otro caso y etiqueta las entidades comunes como «cruce». |
 | **Separar hechos de hipótesis** | Cada entidad tiene un estado (Confirmado, Probable, Pendiente, Descartado) y cada vínculo una certeza (Confirmada, Probable, Hipótesis), que se ve en el estilo de la línea. |
-| **Mantener la trazabilidad** | Cada dato y cada vínculo guardan su fuente (atestado, folio, diligencia, informe) y su fecha. El análisis avisa de los datos sin fuente. |
+| **Mantener la trazabilidad** | Cada dato y cada vínculo guardan su fuente (documento, folio, informe, captura) y su fecha. El análisis avisa de los datos sin fuente. |
 | **Reconstruir la secuencia de hechos** | La *Cronología* ordena por fecha entidades y vínculos. |
 | **Priorizar líneas de investigación** | El *Análisis* identifica los nodos más conectados, los datos aislados, los duplicados y los grupos desconectados. |
 | **Documentar e informar** | Exporta a imagen PNG, informe PDF, CSV (Excel), JSON editable o un HTML autónomo con el caso dentro. |
@@ -65,7 +65,7 @@ Está pensada para trabajar deprisa. El alta rápida detecta el tipo de dato, se
 
 **Primeros cinco minutos:**
 
-1. **Nuevo caso** → escribe el nombre, la referencia (n.º de atestado o diligencias) y tu unidad.
+1. **Nuevo caso** → escribe el nombre, la referencia del caso y tu organización o equipo (campo «Investigador / unidad»).
 2. En **Alta rápida** (panel izquierdo) pega un teléfono y pulsa `Enter`. Aparece en el grafo.
 3. Pega un IBAN y pulsa `Enter`.
 4. Mantén **Mayús** y arrastra del teléfono a la cuenta. Escribe la relación («transfirió a», «titular de»…) y guarda.
@@ -332,7 +332,7 @@ El **punto ámbar** del botón y la barra inferior («Aún no guardado en archiv
 
 ### Datos del caso
 
-El botón del maletín, o un clic en el nombre del caso, abre el nombre, la referencia, la unidad y la descripción. Desde ahí también se accede a **Importar CSV/TSV**, **Plantilla CSV** y **Fusionar otro caso**.
+El botón del maletín, o un clic en el nombre del caso, abre el nombre, la referencia, la organización o equipo y la descripción. Desde ahí también se accede a **Importar CSV/TSV**, **Plantilla CSV** y **Fusionar otro caso**.
 
 ### Limpiar el lienzo
 
@@ -391,7 +391,7 @@ También puedes pegar directamente una columna de datos en **Alta rápida** (ver
 | **Guardar como… (JSON)** | Copia completa y editable. Es el formato de trabajo y de copia de seguridad. |
 | **Imagen PNG** | Todo el grafo en alta resolución, con notas y zonas, listo para insertar en un informe. |
 | **Informe PDF / imprimir** | Abre un informe con cabecera del caso, el grafo y las tablas de entidades, vínculos y notas. Se imprime o guarda como PDF en A4 apaisado. Si el navegador bloquea la ventana, permite las ventanas emergentes. |
-| **HTML autónomo** | Un único archivo con la herramienta **y el caso dentro**. Se abre con doble clic en cualquier equipo, sin instalar nada. Útil para entregar el análisis a otro investigador o adjuntarlo a unas diligencias. |
+| **HTML autónomo** | Un único archivo con la herramienta **y el caso dentro**. Se abre con doble clic en cualquier equipo, sin instalar nada. Útil para entregar el análisis a otro investigador o adjuntarlo a un informe de investigación. |
 | **Inventario CSV** | Entidades y vínculos en tabla (separador `;`, compatible con Excel), para otras herramientas de análisis. |
 
 ---
@@ -428,7 +428,7 @@ Otros gestos: **doble clic** en el lienzo para crear una entidad, **clic derecho
 ## 15. Seguridad y buenas prácticas
 
 - **Los datos no salen del equipo.** La herramienta no se conecta a ningún servidor ni envía información. Todo se guarda en el navegador y en los archivos que exportes.
-- **Las exportaciones pueden contener datos personales e imágenes.** Revisa el contenido antes de compartirlo y aplica la normativa de protección de datos y los protocolos de tu unidad.
+- **Las exportaciones pueden contener datos personales e imágenes.** Revisa el contenido antes de compartirlo y aplica la normativa de protección de datos y los protocolos de tu organización.
 - **Minimiza los datos.** Si el informe va a circular, usa iniciales o valores enmascarados (`•`).
 - **Separa hechos de inferencias.** Usa el estado de las entidades y la certeza de los vínculos, y documenta siempre la **fuente**. La vista de Análisis te avisará de lo que falte.
 - **Haz copias de seguridad** con *Guardar* (JSON). El autoguardado del navegador **no sustituye** a una copia en archivo.
@@ -488,6 +488,12 @@ Al abrir esta versión, el caso guardado en el navegador se migra automáticamen
 
 **0.1**
 - Versión inicial: grafo de entidades y vínculos, tabla, análisis básico y exportaciones.
+
+---
+
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
 
 ---
 
